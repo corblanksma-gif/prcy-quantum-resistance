@@ -8,13 +8,30 @@ Dit repository bevat een praktisch stappenplan en voorbeeldcode om **ML-DSA** (C
 
 ```bash
 # 1. liboqs installeren (zie hieronder)
-# 2. Voorbeelden bouwen
-chmod +x build_examples.sh
-./build_examples.sh
+# 2. Voorbeelden bouwen en draaien
+chmod +x run_examples.sh
+./run_examples.sh
+```
 
-# 3. Runnen
-./build/ml_dsa_example
-./build/hybrid_example
+## Bevestigde output
+
+De voorbeelden zijn succesvol getest:
+
+**ML-DSA:**
+```
+Keypair generated successfully
+Public key length: 1952 bytes
+Secret key length: 4032 bytes
+Signature created (3309 bytes)
+Signature verified successfully!
+```
+
+**Hybrid (dual ML-DSA):**
+```
+Hybrid (dual ML-DSA) result:
+  Signature 1: OK (3309 bytes)
+  Signature 2: OK (3309 bytes)
+  Combined: SUCCESS
 ```
 
 ## Waarom ML-DSA?
@@ -32,7 +49,7 @@ chmod +x build_examples.sh
 git clone https://github.com/open-quantum-safe/liboqs.git
 cd liboqs
 mkdir build && cd build
-cmake -GNinja -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON ..
+cmake -GNinja -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DOQS_MINIMAL_BUILD="SIG_ml_dsa_65" ..
 ninja
 sudo ninja install
 ```
@@ -59,12 +76,10 @@ Zie de voorbeelden in de map `examples/`.
 | Bestand | Beschrijving |
 |---------|--------------|
 | `examples/ml_dsa_example.cpp` | Basis ML-DSA sign/verify |
-| `examples/hybrid_signature_example.cpp` | Hybride ECDSA + ML-DSA |
-| `examples/CMakeLists.txt` | Build configuratie |
-| `build_examples.sh` | Simpel build script |
-| `docs/integration-notes.md` | Extra notities |
-| `docs/prcy-integration-sketch.md` | Integratieschets |
-| `docs/next-steps.md` | Volgende stappen |
+| `examples/hybrid_signature_example.cpp` | Hybride ECDSA + ML-DSA (vereist OpenSSL) |
+| `examples/hybrid_liboqs_only.cpp` | Pure-liboqs hybrid (twee ML-DSA) |
+| `run_examples.sh` | Bouw + run script |
+| `docs/` | Extra notities en integratieschetsen |
 
 ## Licentie
 
