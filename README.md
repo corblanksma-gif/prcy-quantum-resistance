@@ -4,6 +4,19 @@ Dit repository bevat een praktisch stappenplan en voorbeeldcode om **ML-DSA** (C
 
 > **Belangrijk**: Dit is een starter/gids, geen kant-en-klare volledige PRCY-fork. Volledige quantum-resistentie met behoud van RingCT en ring signatures is complex en vereist meer werk.
 
+## Snel starten
+
+```bash
+# 1. liboqs installeren (zie hieronder)
+# 2. Voorbeelden bouwen
+chmod +x build_examples.sh
+./build_examples.sh
+
+# 3. Runnen
+./build/ml_dsa_example
+./build/hybrid_example
+```
+
 ## Waarom ML-DSA?
 
 - NIST-gestandaardiseerd (FIPS 204)
@@ -43,9 +56,15 @@ Zie de voorbeelden in de map `examples/`.
 
 ## Bestanden
 
-- `examples/ml_dsa_example.cpp` - Basis sign/verify voorbeeld
-- `examples/CMakeLists.txt` - Hoe te linken tegen liboqs
-- `docs/integration-notes.md` - Extra notities
+| Bestand | Beschrijving |
+|---------|--------------|
+| `examples/ml_dsa_example.cpp` | Basis ML-DSA sign/verify |
+| `examples/hybrid_signature_example.cpp` | Hybride ECDSA + ML-DSA |
+| `examples/CMakeLists.txt` | Build configuratie |
+| `build_examples.sh` | Simpel build script |
+| `docs/integration-notes.md` | Extra notities |
+| `docs/prcy-integration-sketch.md` | Integratieschets |
+| `docs/next-steps.md` | Volgende stappen |
 
 ## Licentie
 
