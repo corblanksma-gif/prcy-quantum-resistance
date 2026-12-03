@@ -1,23 +1,30 @@
-# PRCY Quantum Resistance - ML-DSA Integratie Gids
+# PRCY Quantum Resistance – ML-DSA Integration Guide
 
-Dit repository bevat een praktisch stappenplan en voorbeeldcode om **ML-DSA** (CRYSTALS-Dilithium / FIPS 204) te integreren in een C++-project zoals PRCY via de **liboqs** bibliotheek.
+Practical starter repository for adding post-quantum signatures (ML-DSA / FIPS 204) to a C++ privacy-coin codebase such as PRCY via liboqs.
 
-> **Belangrijk**: Dit is een starter/gids, geen kant-en-klare volledige PRCY-fork. Volledige quantum-resistentie met behoud van RingCT en ring signatures is complex en vereist meer werk.
+**This is a guide and set of working examples, not a full PRCY fork.**
 
-## Snel starten
+## Quick Start
 
 ```bash
-# 1. liboqs installeren (zie hieronder)
-# 2. Voorbeelden bouwen en draaien
+git clone https://github.com/corblanksma-gif/prcy-quantum-resistance.git
+cd prcy-quantum-resistance
+
+# Install liboqs (minimal build recommended)
+git clone https://github.com/open-quantum-safe/liboqs.git
+cd liboqs && mkdir build && cd build
+cmake -GNinja -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DOQS_MINIMAL_BUILD="SIG_ml_dsa_65" ..
+ninja && sudo ninja install
+cd ../..
+
+# Build and run examples
 chmod +x run_examples.sh
 ./run_examples.sh
 ```
 
-## Bevestigde output
+## Confirmed Working Output
 
-De voorbeelden zijn succesvol getest:
-
-**ML-DSA:**
+**ML-DSA example:**
 ```
 Keypair generated successfully
 Public key length: 1952 bytes
@@ -34,57 +41,21 @@ Hybrid (dual ML-DSA) result:
   Combined: SUCCESS
 ```
 
-## Waarom ML-DSA?
+## Documentation
 
-- NIST-gestandaardiseerd (FIPS 204)
-- Goede C/C++-ondersteuning via liboqs
-- Relatief makkelijk opt-in te maken
-- Gebruikt door o.a. Algorand en Quantus
+| File | Description |
+|------|-------------|
+| `docs/FULL_INTEGRATION.md` | Complete elaboration of all integration steps |
+| `docs/INTEGRATION_GUIDE.md` | Phase-by-phase guide |
+| `docs/NEXT_STEPS.md` | Immediate next steps |
+| `docs/prcy-integration-sketch.md` | Address types and verification ideas |
+| `examples/verification_sketch.cpp` | Verification path sketch |
+| `examples/wallet_sketch.cpp` | Wallet keygen + signing sketch |
 
-## Stappenplan
+## License
 
-### 1. liboqs installeren / bouwen
-
-```bash
-git clone https://github.com/open-quantum-safe/liboqs.git
-cd liboqs
-mkdir build && cd build
-cmake -GNinja -DCMAKE_BUILD_TYPE=Release -DBUILD_SHARED_LIBS=ON -DOQS_MINIMAL_BUILD="SIG_ml_dsa_65" ..
-ninja
-sudo ninja install
-```
-
-### 2. Basisintegratie in C++
-
-Zie de voorbeelden in de map `examples/`.
-
-### 3. Opt-in in PRCY-achtige codebase
-
-- Voeg een nieuwe address/script type toe
-- Gebruik ML-DSA alleen voor nieuwe outputs (bestaande blijven werken)
-- Pas signature verification aan in de consensus-code
-- Test eerst op testnet
-
-### 4. Belangrijke aandachtspunten voor privacy coins
-
-- Signature size is groter (~3-4 KB i.p.v. ~64 bytes)
-- Ring signatures + RingCT aanpassen is niet triviaal
-- Overweeg eerst alleen opt-in voor nieuwe adressen
-
-## Bestanden
-
-| Bestand | Beschrijving |
-|---------|--------------|
-| `examples/ml_dsa_example.cpp` | Basis ML-DSA sign/verify |
-| `examples/hybrid_signature_example.cpp` | Hybride ECDSA + ML-DSA (vereist OpenSSL) |
-| `examples/hybrid_liboqs_only.cpp` | Pure-liboqs hybrid (twee ML-DSA) |
-| `run_examples.sh` | Bouw + run script |
-| `docs/` | Extra notities en integratieschetsen |
-
-## Licentie
-
-Voorbeeldcode is MIT. liboqs heeft zijn eigen licentie (MIT).
+MIT (see LICENSE). liboqs is also MIT.
 
 ## Disclaimer
 
-Dit is educatief materiaal. Test grondig voordat je iets op mainnet zet.
+Educational material. Test thoroughly before any mainnet use. Full RingCT + ring-signature quantum resistance is a separate research problem.
